@@ -1,0 +1,1182 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تراث تروتسكي | Trotsky Heritage</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&family=Orbitron:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-red: #DC2626;
+            --dark-red: #991B1B;
+            --black: #0A0A0A;
+            --dark-gray: #1A1A1A;
+            --gold: #FFD700;
+            --light-gold: #FCD34D;
+            --white: #FFFFFF;
+            --glass-bg: rgba(26, 26, 26, 0.8);
+            --glass-border: rgba(255, 215, 0, 0.2);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: linear-gradient(135deg, var(--black) 0%, #1a0000 50%, var(--dark-gray) 100%);
+            color: var(--white);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Animated Background */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .bg-animation::before {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(220, 38, 38, 0.1) 0%, transparent 50%);
+            animation: pulse 15s ease-in-out infinite;
+        }
+
+        .particles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: var(--gold);
+            border-radius: 50%;
+            opacity: 0.3;
+            animation: float 20s infinite linear;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); }
+            50% { transform: translate(-50%, -50%) scale(1.2); }
+        }
+
+        @keyframes float {
+            0% { transform: translateY(100vh) translateX(0); opacity: 0; }
+            10% { opacity: 0.3; }
+            90% { opacity: 0.3; }
+            100% { transform: translateY(-100vh) translateX(100px); opacity: 0; }
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 2px solid var(--gold);
+            z-index: 1000;
+            padding: 1rem 2rem;
+            box-shadow: 0 4px 30px rgba(220, 38, 38, 0.3);
+        }
+
+        .header-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo-icon {
+            font-size: 2.5rem;
+            color: var(--gold);
+            animation: rotate 10s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .logo-text h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.5rem;
+            background: linear-gradient(135deg, var(--gold) 0%, var(--primary-red) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: 2px;
+        }
+
+        .logo-text span {
+            font-size: 0.8rem;
+            color: var(--light-gold);
+            opacity: 0.8;
+        }
+
+        .developer {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .dev-text {
+            font-size: 0.9rem;
+            color: var(--light-gold);
+            border-left: 2px solid var(--primary-red);
+            padding-left: 1rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--dark-gray) 0%, var(--black) 100%);
+            border: 2px solid var(--gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gold);
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            text-decoration: none;
+        }
+
+        .social-links a::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 215, 0, 0.4), transparent);
+            transition: left 0.5s;
+        }
+
+        .social-links a:hover::before {
+            left: 100%;
+        }
+
+        .social-links a:hover {
+            transform: translateY(-5px) scale(1.1);
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+            background: var(--gold);
+            color: var(--black);
+        }
+
+        /* Language Selector */
+        .lang-selector {
+            position: relative;
+        }
+
+        .lang-btn {
+            background: linear-gradient(135deg, var(--primary-red) 0%, var(--dark-red) 100%);
+            border: 2px solid var(--gold);
+            color: var(--white);
+            padding: 0.5rem 1.5rem;
+            border-radius: 25px;
+            cursor: pointer;
+            font-family: 'Cairo', sans-serif;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .lang-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 20px rgba(220, 38, 38, 0.5);
+        }
+
+        .lang-dropdown {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            margin-top: 0.5rem;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 10px;
+            overflow: hidden;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            min-width: 150px;
+        }
+
+        .lang-dropdown.active {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .lang-option {
+            padding: 0.8rem 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            border-bottom: 1px solid rgba(255, 215, 0, 0.1);
+        }
+
+        .lang-option:hover {
+            background: rgba(220, 38, 38, 0.3);
+            padding-right: 2rem;
+        }
+
+        .lang-option:last-child {
+            border-bottom: none;
+        }
+
+        /* Main Content */
+        main {
+            margin-top: 120px;
+            padding: 2rem;
+            max-width: 1400px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-section {
+            text-align: center;
+            margin-bottom: 4rem;
+            position: relative;
+        }
+
+        .hero-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--gold) 0%, var(--primary-red) 50%, var(--gold) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 30px rgba(255, 215, 0, 0.3);
+            animation: glow 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { filter: drop-shadow(0 0 20px rgba(255, 215, 0, 0.3)); }
+            to { filter: drop-shadow(0 0 30px rgba(220, 38, 38, 0.5)); }
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.8);
+            max-width: 600px;
+            margin: 0 auto 2rem;
+            line-height: 1.8;
+        }
+
+        /* Search Box */
+        .search-container {
+            max-width: 600px;
+            margin: 0 auto 3rem;
+            position: relative;
+        }
+
+        .search-box {
+            width: 100%;
+            padding: 1.2rem 3rem 1.2rem 1.5rem;
+            border: 2px solid var(--gold);
+            border-radius: 50px;
+            background: rgba(26, 26, 26, 0.8);
+            color: var(--white);
+            font-size: 1.1rem;
+            font-family: 'Cairo', sans-serif;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .search-box:focus {
+            outline: none;
+            box-shadow: 0 0 30px rgba(255, 215, 0, 0.3);
+            transform: scale(1.02);
+            background: rgba(26, 26, 26, 0.95);
+        }
+
+        .search-icon {
+            position: absolute;
+            right: 1.5rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gold);
+            font-size: 1.2rem;
+        }
+
+        .search-stats {
+            text-align: center;
+            margin-top: 1rem;
+            color: var(--light-gold);
+            font-size: 0.9rem;
+        }
+
+        /* Cards Grid */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2.5rem;
+            padding: 1rem;
+        }
+
+        .leader-card {
+            background: linear-gradient(145deg, rgba(26, 26, 26, 0.9) 0%, rgba(10, 10, 10, 0.9) 100%);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            transform-style: preserve-3d;
+            perspective: 1000px;
+        }
+
+        .leader-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 215, 0, 0.1), transparent);
+            transition: left 0.7s;
+            z-index: 1;
+        }
+
+        .leader-card:hover::before {
+            left: 100%;
+        }
+
+        .leader-card:hover {
+            transform: translateY(-15px) rotateX(5deg) rotateY(5deg);
+            box-shadow: 
+                0 20px 40px rgba(220, 38, 38, 0.4),
+                0 0 0 1px rgba(255, 215, 0, 0.3),
+                inset 0 0 20px rgba(255, 215, 0, 0.1);
+            border-color: var(--gold);
+        }
+
+        .card-image-container {
+            width: 100%;
+            height: 350px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .card-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-bottom: 3px solid var(--gold);
+            transition: transform 0.5s ease;
+        }
+
+        .leader-card:hover .card-image {
+            transform: scale(1.1);
+        }
+
+        .card-content {
+            padding: 1.5rem;
+            position: relative;
+            background: linear-gradient(to bottom, transparent 0%, rgba(10, 10, 10, 0.9) 100%);
+        }
+
+        .card-name-ar {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--gold);
+            margin-bottom: 0.5rem;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .card-name-en {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1rem;
+            color: var(--primary-red);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .card-badge {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            background: linear-gradient(135deg, var(--primary-red) 0%, var(--dark-red) 100%);
+            color: var(--white);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            border: 1px solid var(--gold);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+            z-index: 2;
+        }
+
+        /* Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            backdrop-filter: blur(10px);
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.4s ease;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-content {
+            background: linear-gradient(145deg, #1a1a1a 0%, #0a0a0a 100%);
+            border: 2px solid var(--gold);
+            border-radius: 25px;
+            max-width: 800px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            transform: scale(0.7) translateY(50px);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 
+                0 0 50px rgba(220, 38, 38, 0.5),
+                inset 0 0 50px rgba(255, 215, 0, 0.05);
+        }
+
+        .modal-overlay.active .modal-content {
+            transform: scale(1) translateY(0);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--primary-red);
+            border: 2px solid var(--gold);
+            color: var(--white);
+            font-size: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            z-index: 10;
+        }
+
+        .modal-close:hover {
+            transform: rotate(90deg) scale(1.1);
+            background: var(--gold);
+            color: var(--black);
+        }
+
+        .modal-image-container {
+            width: 100%;
+            height: 400px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .modal-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .modal-image-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 50%;
+            background: linear-gradient(to top, rgba(10, 10, 10, 1) 0%, transparent 100%);
+        }
+
+        .modal-body {
+            padding: 2rem;
+        }
+
+        .modal-title-ar {
+            font-size: 2.5rem;
+            color: var(--gold);
+            margin-bottom: 0.5rem;
+            text-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+        }
+
+        .modal-title-en {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.3rem;
+            color: var(--primary-red);
+            margin-bottom: 1.5rem;
+            letter-spacing: 2px;
+        }
+
+        .modal-divider {
+            height: 3px;
+            background: linear-gradient(90deg, transparent 0%, var(--gold) 50%, transparent 100%);
+            margin: 1.5rem 0;
+            border: none;
+        }
+
+        .modal-description {
+            font-size: 1.1rem;
+            line-height: 2;
+            color: rgba(255, 255, 255, 0.9);
+            text-align: justify;
+        }
+
+        .modal-meta {
+            display: flex;
+            gap: 2rem;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 215, 0, 0.2);
+            flex-wrap: wrap;
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--light-gold);
+        }
+
+        .meta-item i {
+            color: var(--primary-red);
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--black);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, var(--gold) 0%, var(--primary-red) 100%);
+            border-radius: 5px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .hero-title {
+                font-size: 2rem;
+            }
+
+            .cards-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .modal-content {
+                width: 95%;
+                margin: 1rem;
+            }
+
+            .modal-image-container {
+                height: 250px;
+            }
+
+            .modal-title-ar {
+                font-size: 1.5rem;
+            }
+        }
+
+        /* No Results */
+        .no-results {
+            text-align: center;
+            padding: 4rem 2rem;
+            color: var(--light-gold);
+            font-size: 1.2rem;
+        }
+
+        .no-results i {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            color: var(--primary-red);
+            opacity: 0.5;
+        }
+
+        [dir="ltr"] {
+            direction: ltr;
+            text-align: left;
+        }
+
+        [dir="ltr"] .search-icon {
+            right: auto;
+            left: 1.5rem;
+        }
+
+        [dir="ltr"] .lang-dropdown {
+            right: auto;
+            left: 0;
+        }
+
+        [dir="ltr"] .lang-option:hover {
+            padding-right: 1.5rem;
+            padding-left: 2rem;
+        }
+
+        [dir="ltr"] .modal-close {
+            left: auto;
+            right: 1rem;
+        }
+
+        [dir="ltr"] .card-badge {
+            left: auto;
+            right: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Background Animation -->
+    <div class="bg-animation">
+        <div class="particles" id="particles"></div>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <i class="fas fa-fist-raised logo-icon"></i>
+                <div class="logo-text">
+                    <h1 data-ar="تراث تروتسكي" data-en="Trotsky Heritage">تراث تروتسكي</h1>
+                    <span data-ar="موسوعة القادة الثوريين" data-en="Encyclopedia of Revolutionary Leaders">موسوعة القادة الثوريين</span>
+                </div>
+            </div>
+            
+            <div class="developer">
+                <span class="dev-text" data-ar="مطور الموقع هوه مصطفى " data-en="مطور الموقع هوه مصطفى ">مطور الموقع هوه مصطفى</span>
+                
+                <div class="social-links">
+                    <a href="https://www.instagram.com/__qpqx?igsh=cGdxYmZqaGdnM3dv&utm_source=qr" target="_blank" title="Instagram">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="https://www.tiktok.com/@a__1___14" target="_blank" title="TikTok">
+                        <i class="fab fa-tiktok"></i>
+                    </a>
+                </div>
+
+                <div class="lang-selector">
+                    <button class="lang-btn" onclick="toggleLang()">
+                        <i class="fas fa-globe"></i>
+                        <span id="current-lang">العربية</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="lang-dropdown" id="langDropdown">
+                        <div class="lang-option" onclick="changeLang('ar')">العربية</div>
+                        <div class="lang-option" onclick="changeLang('en')">English</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <section class="hero-section">
+            <h1 class="hero-title" data-ar="قادة التغيير" data-en="Leaders of Change">قادة التغيير</h1>
+            <p class="hero-subtitle" data-ar="اكتشف سير 20 من أبرز القادة الثوريين الذين غيروا مجرى التاريخ" data-en="Discover the biographies of 20 prominent revolutionary leaders who changed the course of history">
+                اكتشف سير 20 من أبرز القادة الثوريين الذين غيروا مجرى التاريخ
+            </p>
+        </section>
+
+        <div class="search-container">
+            <i class="fas fa-search search-icon"></i>
+            <input type="text" class="search-box" id="searchBox" 
+                   data-ar-placeholder="ابحث عن قائد..." 
+                   data-en-placeholder="Search for a leader..."
+                   placeholder="ابحث عن قائد...">
+            <div class="search-stats" id="searchStats"></div>
+        </div>
+
+        <div class="cards-grid" id="cardsGrid">
+            <!-- Cards will be generated by JavaScript -->
+        </div>
+
+        <div class="no-results" id="noResults" style="display: none;">
+            <i class="fas fa-search"></i>
+            <p data-ar="لا توجد نتائج مطابقة للبحث" data-en="No matching results found">لا توجد نتائج مطابقة للبحث</p>
+        </div>
+    </main>
+
+    <!-- Modal -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="modal-image-container">
+                <img src="" alt="" class="modal-image" id="modalImage">
+                <div class="modal-image-overlay"></div>
+            </div>
+            <div class="modal-body">
+                <h2 class="modal-title-ar" id="modalTitleAr"></h2>
+                <h3 class="modal-title-en" id="modalTitleEn"></h3>
+                <hr class="modal-divider">
+                <p class="modal-description" id="modalDesc"></p>
+                <div class="modal-meta">
+                    <div class="meta-item">
+                        <i class="fas fa-calendar-alt"></i>
+                        <span id="modalYears"></span>
+                    </div>
+                    <div class="meta-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span id="modalCountry"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Leaders Data
+        const leaders = [
+            {
+                id: 1,
+                nameAr: "ليون تروتسكي",
+                nameEn: "Leon Trotsky",
+                image: "https://kimi-web-img.moonshot.cn/img/www.fineartstorehouse.com/fe1c8227a33b10d52b61188ba81e3087caeb3c9f.webp",
+                yearsAr: "1879 - 1940",
+                yearsEn: "1879 - 1940",
+                countryAr: "روسيا/المكسيك",
+                countryEn: "Russia/Mexico",
+                descAr: "ثوري ماركسي روسي وسياسي بارز، كان أحد القادة الرئيسيين في الثورة الروسية عام 1917 ومؤسس الجيش الأحمر. يعتبر من أبرز المنظرين الماركسيين في القرن العشرين، وطور نظرية الثورة الدائمة التي تؤكد على ضرورة انتشار الثورة الاشتراكية عالمياً. اغتيل في المكسيك عام 1940 بفأس على يد عميل للاستخبارات السوفيتية.",
+                descEn: "A prominent Russian Marxist revolutionary and politician, one of the main leaders of the Russian Revolution of 1917 and founder of the Red Army. Considered one of the most prominent Marxist theorists of the 20th century, he developed the theory of Permanent Revolution. Assassinated in Mexico in 1940."
+            },
+            {
+                id: 2,
+                nameAr: "فلاديمير لينين",
+                nameEn: "Vladimir Lenin",
+                image: "https://kimi-web-img.moonshot.cn/img/www.marxists.org/c351f6ea13f492b8203891ea5f8dfb3e0e3f6236.jpg",
+                yearsAr: "1870 - 1924",
+                yearsEn: "1870 - 1924",
+                countryAr: "روسيا",
+                countryEn: "Russia",
+                descAr: "ثوري شيوعي وسياسي روسي، قاد الثورة البلشفية عام 1917 وأصبح أول رئيس لحكومة الاتحاد السوفيتي. طور نظرية الإمبريالية كأعلى مراحل الرأسمالية، وأثر تأثيراً عميقاً في الحركات الثورية العالمية. يعتبر مؤسس الاتحاد السوفيتي وأحد أكثر الشخصيات تأثيراً في القرن العشرين.",
+                descEn: "Russian communist revolutionary and politician who led the Bolshevik Revolution of 1917 and became the first head of the Soviet government. Developed the theory of imperialism and profoundly influenced global revolutionary movements. Founder of the Soviet Union."
+            },
+            {
+                id: 3,
+                nameAr: "كارل ماركس",
+                nameEn: "Karl Marx",
+                image: "https://kimi-web-img.moonshot.cn/img/previews.magnoliabox.com/398d151c0b92caf426011bb2888f9839d6769950.jpg",
+                yearsAr: "1818 - 1883",
+                yearsEn: "1818 - 1883",
+                countryAr: "ألمانيا/إنجلترا",
+                countryEn: "Germany/England",
+                descAr: "فيلسوف واقتصادي ومنظر اشتراكي ألماني، مؤسس النظرية الماركسية. ألف 'البيان الشيوعي' مع إنجلز و'رأس المال'، حيث قدم تحليلاً نقدياً للرأسمالية ونظريات حول الطبقية والصراع الطبقي. يعتبر من أكثر المفكرين تأثيراً في التاريخ الحديث.",
+                descEn: "German philosopher, economist, and socialist theorist, founder of Marxist theory. Co-authored 'The Communist Manifesto' with Engels and wrote 'Das Kapital', providing a critical analysis of capitalism. One of the most influential thinkers in modern history."
+            },
+            {
+                id: 4,
+                nameAr: "فريدريك إنجلز",
+                nameEn: "Friedrich Engels",
+                image: "https://kimi-web-img.moonshot.cn/img/images.jacobinmag.com/01206dfbb0d27ab0b323480deee2f312e0ec6ab5.jpg",
+                yearsAr: "1820 - 1895",
+                yearsEn: "1820 - 1895",
+                countryAr: "ألمانيا/إنجلترا",
+                countryEn: "Germany/England",
+                descAr: "فيلسوف ومنظر اشتراكي ألماني، شريك كارل ماركس الفكري وأكبر داعميه الماليين. ساهم في تطوير النظرية الماركسية وكتب 'حالة الطبقة العاملة في إنجلترا'. أكمل الجزء الثاني والثالث من 'رأس المال' بعد وفاة ماركس.",
+                descEn: "German philosopher and socialist theorist, intellectual partner of Karl Marx. Contributed to the development of Marxist theory and wrote 'The Condition of the Working Class in England'. Completed volumes II and III of 'Das Kapital' after Marx's death."
+            },
+            {
+                id: 5,
+                nameAr: "روزا لوكسمبورغ",
+                nameEn: "Rosa Luxemburg",
+                image: "https://kimi-web-img.moonshot.cn/img/images.ctfassets.net/acf6174e2a55b91b9b394101fd2bffb6c7b49a53._Tysk_billedserie_med_Rosa_Luxemburg",
+                yearsAr: "1871 - 1919",
+                yearsEn: "1871 - 1919",
+                countryAr: "بولندا/ألمانيا",
+                countryEn: "Poland/Germany",
+                descAr: "منظر ماركسي وثورية اشتراكية بولندية-ألمانية، لقبت بـ'الدمية الحمراء'. كانت من أشد المنتقدين للإصلاحية والتصويت البرلماني كوسيلة للتغيير الاجتماعي، ودعت إلى الإضراب العام والثورة. اغتيلت على يد قوات اليمين المتطرفة في برلين عام 1919.",
+                descEn: "Polish-German Marxist theorist and revolutionary socialist, known as the 'Red Rosa'. A fierce critic of reformism and parliamentary democracy, advocating for general strikes and revolution. Assassinated by far-right forces in Berlin in 1919."
+            },
+            {
+                id: 6,
+                nameAr: "جوزيف ستالين",
+                nameEn: "Joseph Stalin",
+                image: "https://kimi-web-img.moonshot.cn/img/totallyhistory.com/0c423865df2450489f854d22b33ef6d6212b98bf.jpg",
+                yearsAr: "1878 - 1953",
+                yearsEn: "1878 - 1953",
+                countryAr: "جورجيا/روسيا",
+                countryEn: "Georgia/Russia",
+                descAr: "سياسي سوفيتي جورجي، تولى قيادة الاتحاد السوفيتي بعد لينين. قاد البلاد خلال الحرب العالمية الثانية وصناعتها الثقيلة، لكن حكمه شهد حملات قمعية واسعة ومحاكمات صورية. يُنظر إليه كشخصية مثيرة للجدل في التاريخ.",
+                descEn: "Georgian Soviet politician who led the USSR after Lenin. Led the country through WWII and industrialization, though his rule saw widespread purges and show trials. A controversial figure in history."
+            },
+            {
+                id: 7,
+                nameAr: "تشي جيفارا",
+                nameEn: "Che Guevara",
+                image: "https://kimi-web-img.moonshot.cn/img/d7hftxdivxxvm.cloudfront.net/dd9c7cedc815200780edac35ca1887281debec7a",
+                yearsAr: "1928 - 1967",
+                yearsEn: "1928 - 1967",
+                countryAr: "الأرجنتين/كوبا",
+                countryEn: "Argentina/Cuba",
+                descAr: "ثوري ماركسي أرجنتيني، أحد رموز الثورة الكوبية إلى جانب فيدل كاسترو. طبيب بالأصل، ترك مهنته للنضال الثوري في أمريكا اللاتينية وأفريقيا. أصبح رمزاً عالمياً للتمرد والثورة، واعدم في بوليفيا عام 1967.",
+                descEn: "Argentine Marxist revolutionary and major figure of the Cuban Revolution alongside Fidel Castro. A doctor by training, he left his profession to fight for revolution in Latin America and Africa. Executed in Bolivia in 1967."
+            },
+            {
+                id: 8,
+                nameAr: "فيدل كاسترو",
+                nameEn: "Fidel Castro",
+                image: "https://kimi-web-img.moonshot.cn/img/www.threadsquad.com/cd2b4dfcdb5f5cbd1941b94d6cb11db5cdee2732.png",
+                yearsAr: "1926 - 2016",
+                yearsEn: "1926 - 2016",
+                countryAr: "كوبا",
+                countryEn: "Cuba",
+                descAr: "ثوري ومحامٍ كوبي، قاد الثورة الكوبية عام 1959 وأطاح بديكتاتورية باتيستا. حكم كوبا لأكثر من 49 عاماً، محولاً إياها إلى دولة اشتراكية وتحدى الهيمنة الأمريكية في المنطقة. يعتبر رمزاً للمقاومة ضد الإمبريالية.",
+                descEn: "Cuban revolutionary and lawyer who led the Cuban Revolution in 1959, overthrowing Batista's dictatorship. Ruled Cuba for over 49 years, transforming it into a socialist state and challenging US dominance. A symbol of resistance against imperialism."
+            },
+            {
+                id: 9,
+                nameAr: "ماو تسي تونغ",
+                nameEn: "Mao Zedong",
+                image: "https://kimi-web-img.moonshot.cn/img/images.rednet.cn/5e18cb6ee988d9ba13c6d4659ebcb159c2b50f47.jpg",
+                yearsAr: "1893 - 1976",
+                yearsEn: "1893 - 1976",
+                countryAr: "الصين",
+                countryEn: "China",
+                descAr: "مؤسس جمهورية الصين الشعبية وزعيمها من 1949 حتى وفاته. قاد الثورة الشيوعية الصينية وطور الفكر الماوي الذي أكد على دور الفلاحين في الثورة. سياساته مثل القفزة الكبرى للأمام والثورة الثقافية أثارت جدلاً واسعاً.",
+                descEn: "Founder of the People's Republic of China and its leader from 1949 until his death. Led the Chinese Communist Revolution and developed Maoism, emphasizing the role of peasants in revolution. His policies remain highly controversial."
+            },
+            {
+                id: 10,
+                nameAr: "هو تشي منه",
+                nameEn: "Ho Chi Minh",
+                image: "https://kimi-web-img.moonshot.cn/img/www.fineartstorehouse.com/f4c38b199f7b066247557c9f655609a270972052.webp",
+                yearsAr: "1890 - 1969",
+                yearsEn: "1890 - 1969",
+                countryAr: "فيتنام",
+                countryEn: "Vietnam",
+                descAr: "ثوري فيتنامي ومؤسس جمهورية فيتنام الديمقراطية. قاد حركة الاستقلال ضد الاستعمار الفرنسي والأمريكي، معلناً استقلال البلاد عام 1945. يعتبر بطلاً قومياً ورمزاً لنضال الشعوب المستعمرة ضد الاستعمار.",
+                descEn: "Vietnamese revolutionary and founder of the Democratic Republic of Vietnam. Led the independence movement against French and American colonialism, declaring independence in 1945. A national hero and symbol of anti-colonial struggle."
+            },
+            {
+                id: 11,
+                nameAr: "سيمون بوليفار",
+                nameEn: "Simón Bolívar",
+                image: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/38/Sim%C3%B3n_Bol%C3%ADvar_%281825%29.jpg/800px-Sim%C3%B3n_Bol%C3%ADvar_%281825%29.jpg",
+                yearsAr: "1783 - 1830",
+                yearsEn: "1783 - 1830",
+                countryAr: "فنزويلا",
+                countryEn: "Venezuela",
+                descAr: "ثوري وسياسي فنزويلي، يُعرف بـ'المحرر' لدوره في تحرير خمس دول جنوب أمريكية من الحكم الإسباني. أسس جمهوريات كولومبيا الكبرى وبيرو وبوليفيا (التي سميت باسمه). يعتبر رمزاً للحرية في أمريكا اللاتينية.",
+                descEn: "Venezuelan revolutionary and politician known as 'The Liberator' for freeing five South American nations from Spanish rule. Founded Gran Colombia and the nations of Peru and Bolivia. A symbol of liberty in Latin America."
+            },
+            {
+                id: 12,
+                nameAr: "توسان لوفرتور",
+                nameEn: "Toussaint Louverture",
+                image: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5f/Toussaint_Louverture_-_Girardin.jpg/800px-Toussaint_Louverture_-_Girardin.jpg",
+                yearsAr: "1743 - 1803",
+                yearsEn: "1743 - 1803",
+                countryAr: "هايتي",
+                countryEn: "Haiti",
+                descAr: "قائد ثورة العبيد في هايتي التي أدت إلى استقلال أول دولة حرة من العبودية في الأمريكتين. كان قائداً عسكرياً بارعاً استطاع هزيمة جيوش إسبانيا وبريطانيا وفرنسا. يعتبر أباً لأفريقيا الأمريكية وأيقونة لمكافحة العنصرية.",
+                descEn: "Leader of the Haitian Revolution, the only successful slave revolt in modern history. A brilliant military commander who defeated Spanish, British, and French armies. Considered the father of African American identity and an icon of anti-racism."
+            },
+            {
+                id: 13,
+                nameAr: "توماس سانكارا",
+                nameEn: "Thomas Sankara",
+                image: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Thomas_Sankara_%281983%29.jpg/800px-Thomas_Sankara_%281983%29.jpg",
+                yearsAr: "1949 - 1987",
+                yearsEn: "1949 - 1987",
+                countryAr: "بوركينا فاسو",
+                countryEn: "Burkina Faso",
+                descAr: "ثوري وضابط عسكري بوركينابي، قاد انقلاباً عام 1983 وأصبح رئيساً في سن 33. نفذ إصلاحات اشتراكية طموحة في مجال التعليم والصحة وحقوق المرأة. اغتيل في انقلاب عام 1987 يُعتقد أن فرنسا كانت وراءه.",
+                descEn: "Burkinabé revolutionary and military officer who led a coup in 1983 and became president at age 33. Implemented ambitious socialist reforms in education, health, and women's rights. Assassinated in a 1987 coup allegedly backed by France."
+            },
+            {
+                id: 14,
+                nameAr: "باتريس لومومبا",
+                nameEn: "Patrice Lumumba",
+                image: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/35/Patrice_Lumumba%2C_1960.jpg/800px-Patrice_Lumumba%2C_1960.jpg",
+                yearsAr: "1925 - 1961",
+                yearsEn: "1925 - 1961",
+                countryAr: "الكونغو",
+                countryEn: "Congo",
+                descAr: "أول رئيس وزراء لجمهورية الكونغو الديمقراطية بعد الاستقلال عن بلجيكا. كان من أبرز قادة حركة عدم الانحياز ودافع عن وحدة الكونغو ضد الانفصاليين المدعومين من بلجيكا. اغتيل عام 1961 في ظروف غامضة.",
+                descEn: "First Prime Minister of the Democratic Republic of Congo after independence from Belgium. A prominent leader of the Non-Aligned Movement who defended Congo's unity against Belgian-backed secessionists. Assassinated in 1961."
+            },
+            {
+                id: 15,
+                nameAr: "كوامي نكروما",
+                nameEn: "Kwame Nkrumah",
+                image: "https://kimi-web-img.moonshot.cn/img/ids.si.edu/b3dad9532f55d2d46ca41140966fb85f8483c612",
+                yearsAr: "1909 - 1972",
+                yearsEn: "1909 - 1972",
+                countryAr: "غانا",
+                countryEn: "Ghana",
+                descAr: "أول رئيس لغانا المستقلة وأحد مؤسسي حركة عدم الانحياز. قاد حركة الاستقلال الغاني ضد بريطانيا وطور نظرية الوحدة الأفريقية. أطيح به في انقلاب عام 1966 أثناء زيارته لخارج البلاد.",
+                descEn: "First president of independent Ghana and co-founder of the Non-Aligned Movement. Led Ghana's independence movement against Britain and developed the theory of African Unity. Overthrown in a 1966 coup while abroad."
+            },
+            {
+                id: 16,
+                nameAr: "أميلكار كابرال",
+                nameEn: "Amílcar Cabral",
+                image: "https://kimi-web-img.moonshot.cn/img/upload.wikimedia.org/02f62f47fa2aa2f90d8a721569cadefce9a8ae37.png",
+                yearsAr: "1924 - 1973",
+                yearsEn: "1924 - 1973",
+                countryAr: "غينيا بيساو",
+                countryEn: "Guinea-Bissau",
+                descAr: "ثوري ومنظر أفريقي من غينيا بيساو، قاد حرب التحرير ضد الاستعمار البرتغالي. طور نظرية الكفاح المسلح في السياق الأفريقي وكان من رواد الوحدة الأفريقية. اغتيل عام 1973 قبل أشهر من استقلال بلاده.",
+                descEn: "Revolutionary and theorist from Guinea-Bissau who led the war of liberation against Portuguese colonialism. Developed theories of armed struggle in the African context and was a pioneer of African Unity. Assassinated in 1973."
+            },
+            {
+                id: 17,
+                nameAr: "ميخائيل باكونين",
+                nameEn: "Mikhail Bakunin",
+                image: "https://kimi-web-img.moonshot.cn/img/uploads5.wikiart.org/a71556e290062037f2db5966b1421656efa2f81f.jpg",
+                yearsAr: "1814 - 1876",
+                yearsEn: "1814 - 1876",
+                countryAr: "روسيا",
+                countryEn: "Russia",
+                descAr: "فيلسوف وثوري أناركي روسي، أحد مؤسسي الحركة الأناركية الحديثة. كان من أشد المناهضين للدولة والسلطة المركزية، ودعا إلى إلغاء الدولة والملكية الخاصة. اختلف مع ماركس في الأممية الأولى حول دور الدولة.",
+                descEn: "Russian philosopher and revolutionary anarchist, founder of modern anarchist movement. Fierce opponent of the state and central authority, advocating for the abolition of state and private property. Clashed with Marx in the First International."
+            },
+            {
+                id: 18,
+                nameAr: "بيتر كروبوتكين",
+                nameEn: "Peter Kropotkin",
+                image: "https://kimi-web-img.moonshot.cn/img/www.thepostil.com/655d1ac67af807c011c2fc41278672dc4b97d347.jpg",
+                yearsAr: "1842 - 1921",
+                yearsEn: "1842 - 1921",
+                countryAr: "روسيا",
+                countryEn: "Russia",
+                descAr: "جغرافي ومنظر أناركي روسي، أمير سابق تنازل عن لقبه للانضمام للحركة الثورية. كتابه 'المساعدة عامل التطور' يعارض نظرية داروين في الصراع من أجل البقاء، مؤكداً على التعاون كعامل تطوري.",
+                descEn: "Russian geographer and anarchist theorist, a former prince who renounced his title to join the revolutionary movement. His book 'Mutual Aid: A Factor of Evolution' countered Darwin's theory, emphasizing cooperation as an evolutionary factor."
+            },
+            {
+                id: 19,
+                nameAr: "القائد ماركوس",
+                nameEn: "Subcomandante Marcos",
+                image: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/Subcomandante_Marcos_%281%29.jpg/800px-Subcomandante_Marcos_%281%29.jpg",
+                yearsAr: "1957 - حاضر",
+                yearsEn: "1957 - Present",
+                countryAr: "المكسيك",
+                countryEn: "Mexico",
+                descAr: "متحدث باسم وزعيم الجيش الزاباتي للتحرير الوطني في تشياباس بالمكسيك. قاد تمرداً اندلع عام 1994 ضد اتفاقية التجارة الحرة لأمريكا الشمالية. يعتبر رمزاً للمقاومة الهندية والعولمة المناهضة.",
+                descEn: "Spokesperson and leader of the Zapatista Army of National Liberation in Chiapas, Mexico. Led an uprising in 1994 against NAFTA. A symbol of indigenous resistance and anti-globalization movements."
+            },
+            {
+                id: 20,
+                nameAr: "عبد الله أوجلان",
+                nameEn: "Abdullah Öcalan",
+                image: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/Abdullah_%C3%96calan.png/800px-Abdullah_%C3%96calan.png",
+                yearsAr: "1948 - حاضر",
+                yearsEn: "1948 - Present",
+                countryAr: "تركيا",
+                countryEn: "Turkey",
+                descAr: "مؤسس وزعيم حزب العمال الكردستاني (PKK) ومنظر الحركة الكردية. طور نظرية 'الكونفدرالية الديمقراطية' كبديل للدولة القومية. مسجون في تركيا منذ 1999، لكنه لا يزال يؤثر في السياسة الكردية.",
+                descEn: "Founder and leader of the Kurdistan Workers' Party (PKK) and theorist of the Kurdish movement. Developed 'Democratic Confederalism' as an alternative to the nation-state. Imprisoned in Turkey since 1999 but remains influential."
+            }
+        ];
+
+        // State
+        let currentLang = 'ar';
+        let filteredLeaders = [...leaders];
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            createParticles();
+            renderCards();
+            setupSearch();
+            setupModal();
+        });
+
+        // Create Background Particles
+        function createParticles() {
+            const container = document.getElementById('particles');
+            for (let i = 0; i < 50; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 20 + 's';
+                particle.style.animationDuration = (15 + Math.random() * 10) + 's';
+                container.appendChild(particle);
+            }
+        }
+
+        // Render Cards
+        function renderCards() {
+            const grid = document.getElementById('cardsGrid');
+            const noResults = document.getElementById('noResults');
+            
+            if (filteredLeaders.length === 0) {
+                grid.innerHTML = '';
+                noResults.style.display = 'block';
+                return;
+            }
+            
+            noResults.style.display = 'none';
+            grid.innerHTML = filteredLeaders.map(leader => `
+                <div class="leader-card" onclick="openModal(${leader.id})">
+                    <span class="card-badge">${currentLang === 'ar' ? 'قائد' : 'Leader'}</span>
+                    <div class="card-image-container">
+                        <img src="${leader.image}" alt="${currentLang === 'ar' ? leader.nameAr : leader.nameEn}" class="card-image">
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-name-ar">${currentLang === 'ar' ? leader.nameAr : leader.nameEn}</h3>
+                        <p class="card-name-en">${currentLang === 'ar' ? leader.nameEn : leader.nameAr}</p>
+                    </div>
+                </div>
+            `).join('');
+            
+            updateStats();
+        }
+
+        // Search Functionality
+        function setupSearch() {
+            const searchBox = document.getElementById('searchBox');
+            searchBox.addEventListener('input', (e) => {
+                const query = e.target.value.toLowerCase();
+                filteredLeaders = leaders.filter(leader => 
+                    leader.nameAr.toLowerCase().includes(query) || 
+                    leader.nameEn.toLowerCase().includes(query)
+                );
+                renderCards();
+            });
+        }
+
+        // Update Search Stats
+        function updateStats() {
+            const stats = document.getElementById('searchStats');
+            const total = leaders.length;
+            const showing = filteredLeaders.length;
+            
+            if (currentLang === 'ar') {
+                stats.textContent = `عرض ${showing} من ${total} قائد`;
+            } else {
+                stats.textContent = `Showing ${showing} of ${total} leaders`;
+            }
+        }
+
+        // Setup Modal Events
+        function setupModal() {
+            const overlay = document.getElementById('modalOverlay');
+            
+            // Close when clicking outside
+            overlay.addEventListener('click', (e) => {
+                if (e.target === overlay) {
+                    closeModal();
+                }
+            });
+        }
+
+        // Open Modal
+        function openModal(id) {
+            const leader = leaders.find(l => l.id === id);
+            if (!leader) return;
+
+            document.getElementById('modalImage').src = leader.image;
+            document.getElementById('modalTitleAr').textContent = currentLang === 'ar' ? leader.nameAr : leader.nameEn;
+            document.getElementById('modalTitleEn').textContent = currentLang === 'ar' ? leader.nameEn : leader.nameAr;
+            document.getElementById('modalDesc').textContent = currentLang === 'ar' ? leader.descAr : leader.descEn;
+            document.getElementById('modalYears').textContent = currentLang === 'ar' ? leader.yearsAr : leader.yearsEn;
+            document.getElementById('modalCountry').textContent = currentLang === 'ar' ? leader.countryAr : leader.countryEn;
+
+            const overlay = document.getElementById('modalOverlay');
+            overlay.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        // Close Modal
+        function closeModal() {
+            const overlay = document.getElementById('modalOverlay');
+            overlay.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Language Functions
+        function toggleLang() {
+            const dropdown = document.getElementById('langDropdown');
+            dropdown.classList.toggle('active');
+        }
+
+        function changeLang(lang) {
+            currentLang = lang;
+            document.documentElement.lang = lang;
+            document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+            
+            // Update UI text
+            document.querySelectorAll('[data-ar]').forEach(el => {
+                el.textContent = el.getAttribute(`data-${lang}`);
+            });
+            
+            document.querySelectorAll('[data-ar-placeholder]').forEach(el => {
+                el.placeholder = el.getAttribute(`data-${lang}-placeholder`);
+            });
+            
+            document.getElementById('current-lang').textContent = lang === 'ar' ? 'العربية' : 'English';
+            document.getElementById('langDropdown').classList.remove('active');
+            
+            renderCards();
+        }
+
+        // Close dropdown when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('.lang-selector')) {
+                document.getElementById('langDropdown').classList.remove('active');
+            }
+        });
+
+        // Keyboard shortcuts
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeModal();
+        });
+    </script>
+</body>
+</html>
